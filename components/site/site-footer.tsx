@@ -6,6 +6,8 @@ import { Camera as Instagram, Mail, MapPin, Phone } from 'lucide-react'
 import { toast } from 'sonner'
 import { Logo } from '@/components/brand/logo'
 import { BRAND } from '@/lib/mock-data'
+import { CallbackForm } from '@/components/site/callback-form'
+
 
 const columns = [
   {
@@ -24,6 +26,7 @@ const columns = [
       { href: '/about', label: 'Our Story' },
       { href: '/artists', label: 'Artists' },
       { href: '/gallery', label: 'Portfolio' },
+      { href: '/blog', label: 'Bridal Guide' },
       { href: '/contact', label: 'Contact' },
     ],
   },
@@ -80,6 +83,7 @@ export function SiteFooter() {
               </button>
             </div>
           </form>
+          <CallbackForm />
         </div>
 
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-5">
@@ -118,7 +122,12 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-primary-foreground/10">
         <div className="container-lux flex flex-col items-center justify-between gap-3 py-6 text-xs text-primary-foreground/55 sm:flex-row">
-          <p>{`© ${new Date().getFullYear()} Swarna Atelier. All rights reserved.`}</p>
+        <p>{`© ${new Date().getFullYear()} Swarna Atelier. All rights reserved.`}</p>
+          <nav aria-label="Legal" className="flex gap-5">
+            <Link href="/privacy" className="hover:text-gold">Privacy</Link>
+            <Link href="/terms" className="hover:text-gold">Terms</Link>
+            <Link href="/cancellation" className="hover:text-gold">Cancellation</Link>
+          </nav>
           <p className="font-serif text-sm italic text-primary-foreground/70">Crafted for brides, with care.</p>
         </div>
       </div>

@@ -38,6 +38,7 @@ type FormState = {
 export function BookingWizard() {
   const params = useSearchParams()
   const reduce = useReducedMotion()
+  const offerCode = params.get('offer') ?? ''
   const [step, setStep] = useState(0)
   const [dir, setDir] = useState(1)
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -353,6 +354,7 @@ export function BookingWizard() {
                   ['Name', f.name],
                   ['Contact', `${f.phone} · ${f.email}`],
                   ['References', `${f.files.length} image(s)`],
+                  ['Offer code', offerCode || '—'],
                 ].map(([k, v]) => (
                   <div key={k} className="flex flex-col gap-1">
                     <dt className="eyebrow text-gold">{k}</dt>

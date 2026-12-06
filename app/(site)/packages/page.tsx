@@ -3,6 +3,8 @@ import { Stagger, StaggerItem } from '@/components/motion/reveal'
 import { PackageCard } from '@/components/site/package-card'
 import { PageHero } from '@/components/site/page-hero'
 import { packages } from '@/lib/mock-data'
+import { PackageComparison } from '@/components/site/package-comparison'
+import { SectionHeading } from '@/components/site/section-heading'
 
 export const metadata: Metadata = {
   title: 'Bridal Packages',
@@ -33,6 +35,18 @@ export default function PackagesPage() {
           ))}
         </Stagger>
       </section>
+        <section className="container-lux pb-20" aria-labelledby="compare-title">
+         <SectionHeading
+           eyebrow="Compare"
+           title={<span id="compare-title">Find the package that fits</span>}
+           description="Every package includes skin preparation and a dedicated artist. See what changes as the celebration grows."
+           className="mb-10"
+         />
+         <PackageComparison />
+         <p className="mt-4 text-sm text-muted-foreground">
+           A dash means not included in that package. Ask us about add-ons.
+         </p>
+        </section>
       <section className="container-lux grid gap-10 pb-24 lg:grid-cols-12" aria-labelledby="faq-title">
         <h2 id="faq-title" className="text-4xl text-primary lg:col-span-4">Frequently asked</h2>
         <div className="flex flex-col lg:col-span-8">

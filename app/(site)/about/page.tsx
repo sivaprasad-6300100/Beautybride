@@ -23,7 +23,8 @@ const stats = [
   { value: 49, suffix: '', label: 'Average rating ×10', display: '4.9' },
 ]
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  await new Promise((r) => setTimeout(r, 2000))
   return (
     <>
       <PageHero

@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
-import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { ContactForm } from '@/components/site/contact-form'
+import { Faq } from '@/components/site/faq'
 import { PageHero } from '@/components/site/page-hero'
+import { buttonVariants } from '@/components/ui/button'
 import { BRAND } from '@/lib/mock-data'
+import { cn } from '@/lib/utils'
+
+
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -48,6 +53,42 @@ export default function ContactPage() {
           <ContactForm />
         </div>
       </section>
+            <section className="container-lux pb-24">
+        <div className="mb-6 flex flex-wrap gap-3">
+          <a
+            href={`tel:${BRAND.phone.replace(/\s/g, '')}`}
+            className={cn(buttonVariants(), 'rounded-full px-6')}
+          >
+            <Phone className="mr-2 size-4" aria-hidden />
+            Call us
+          </a>
+          <a
+            href={`https://wa.me/${BRAND.whatsapp}`}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(buttonVariants({ variant: 'outline' }), 'rounded-full px-6')}
+          >
+            <MessageCircle className="mr-2 size-4" aria-hidden />
+            WhatsApp
+          </a>
+          <a
+            href={`https://instagram.com/${BRAND.instagram.replace('@', '')}`}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(buttonVariants({ variant: 'outline' }), 'rounded-full px-6')}
+          >
+            Instagram {BRAND.instagram}
+          </a>
+        </div>
+        <iframe
+          title="Swarna Atelier location map"
+          src={`https://www.google.com/maps?q=${encodeURIComponent(BRAND.address)}&output=embed`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="h-96 w-full rounded-3xl border-0"
+        />
+      </section>
+      <Faq />
     </>
   )
 }

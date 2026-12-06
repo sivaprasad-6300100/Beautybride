@@ -19,6 +19,7 @@ const links = [
   { href: '/about', label: 'About' },
   { href: '/packages', label: 'Bridal Packages' },
   { href: '/gallery', label: 'Portfolio' },
+  { href: '/reviews', label: 'Reviews' },
   { href: '/artists', label: 'Artists' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/contact', label: 'Contact' },

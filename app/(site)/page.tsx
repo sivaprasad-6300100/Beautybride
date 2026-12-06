@@ -6,17 +6,45 @@ import { InstagramGrid } from '@/components/home/instagram-grid'
 import { ServiceCards } from '@/components/home/service-cards'
 import { SpecialOffers } from '@/components/home/special-offers'
 import { Testimonials } from '@/components/home/testimonials'
+import { Faq } from '@/components/site/faq'
+import { BRAND } from '@/lib/mock-data'
+import { Reels } from '@/components/home/reels'
+
+
+const base = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '')
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  name: BRAND.name,
+  url: base,
+  image: `${base}/images/hero-bride.png`,
+  telephone: BRAND.phone,
+  email: BRAND.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BRAND.address,
+    addressCountry: 'IN',
+  },
+  sameAs: [`https://instagram.com/${BRAND.instagram.replace('@', '')}`],
+}
 
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <Hero />
       <ServiceCards />
       <FeaturedPackages />
       <BeforeAfter />
+      <Reels />
       <ArtistsIntro />
       <Testimonials />
       <SpecialOffers />
+      <Faq />
       <InstagramGrid />
     </>
   )

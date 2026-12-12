@@ -4,7 +4,7 @@ import { AuthForm } from '@/components/site/auth-form'
 
 export const metadata: Metadata = {
   title: 'Sign in',
-  description: 'Sign in or create your Swarna Atelier account to manage your bridal bookings.',
+  description: 'Sign in or create your Beautybride account to manage your bridal bookings.',
   robots: { index: false },
 }
 
@@ -22,7 +22,7 @@ export default function LoginPage() {
       </div>
       <div className="mx-auto flex w-full max-w-md flex-col gap-8">
         <div className="flex flex-col gap-3">
-          <p className="eyebrow text-gold">Your Atelier Account</p>
+          <p className="eyebrow text-gold">Your bridal Account</p>
           <h1 className="text-5xl text-primary">Welcome.</h1>
           <p className="leading-relaxed text-muted-foreground">Track appointments, upload references and view invoices.</p>
         </div>

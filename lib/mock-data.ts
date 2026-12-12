@@ -12,14 +12,14 @@ import type {
 } from './types'
 
 export const BRAND = {
-  name: 'Swarna Atelier',
+  name: 'Beautybride',
   tagline: 'Bridal Beauty & Styling',
   phone: '+91 98450 12345',
   whatsapp: '919845012345',
-  email: 'hello@swarnaatelier.com',
+  email: 'hello@beautybride.com',
   address: '14 Lavelle Road, Ashok Nagar, Bengaluru 560001',
   hours: 'Tue – Sun, 9:00 AM – 8:00 PM',
-  instagram: '@swarna.atelier',
+  instagram: '@beautybride',
 }
 
 export const CATEGORY_META = {
@@ -156,9 +156,10 @@ export const packages: BridalPackage[] = [
   },
   {
     id: 'p2',
-    name: 'The Swarna Signature',
+    name: 'The Beautybride Signature',
     tagline: 'Our most-loved, end to end',
     price: 85000,
+
     featured: true,
     image: '/images/hero-bride.png',
     includes: [
@@ -214,7 +215,7 @@ export const artists: Artist[] = [
     role: 'Master Saree Drapist',
     specialty: ['saree'],
     experience: '22 years',
-    bio: 'Lakshmi drapes more than thirty regional styles and teaches the atelier’s pleating technique to every new artist.',
+    bio: 'Lakshmi drapes more than thirty regional styles and teaches the bridal’s pleating technique to every new artist.',
     image: '/images/artist-3.png',
     rating: 5.0,
     bridesStyled: 2100,
@@ -251,7 +252,7 @@ export const testimonials: Testimonial[] = [
 export const gallery: GalleryItem[] = [
   { id: 'g1', title: 'Kanjeevaram Muhurtham', category: 'bridal', image: '/images/gallery-1.png' },
   { id: 'g2', title: 'Blush Reception', category: 'makeup', image: '/images/gallery-2.png' },
-  { id: 'g3', title: 'Atelier Kit', category: 'makeup', image: '/images/gallery-3.png' },
+  { id: 'g3', title: 'Bridal Kit', category: 'makeup', image: '/images/gallery-3.png' },
   { id: 'g4', title: 'Gold & Garnet Eyes', category: 'makeup', image: '/images/gallery-4.png' },
   { id: 'g5', title: 'Jasmine Bun', category: 'hair', image: '/images/service-hair.png' },
   { id: 'g6', title: 'Box Pleats', category: 'saree', image: '/images/service-saree.png' },
@@ -270,7 +271,7 @@ export const bookings: Booking[] = [
     time: '05:30',
     venue: 'The Leela Palace, Bengaluru',
     services: ['Airbrush Bridal Makeup', 'Heritage Braid', 'Kanjeevaram Drape'],
-    packageName: 'The Swarna Signature',
+    packageName: 'The Beautybride Signature',
     artistName: 'Meera Raghavan',
     stage: 'Trial',
     total: 85000,
@@ -389,7 +390,7 @@ export const bookings: Booking[] = [
     time: '05:00',
     venue: 'Kumarakom Lake Resort',
     services: ['Airbrush Bridal Makeup'],
-    packageName: 'The Swarna Signature',
+    packageName: 'The Beautybride Signature',
     artistName: 'Meera Raghavan',
     stage: 'New Enquiry',
     total: 85000,
@@ -411,17 +412,17 @@ export const clients: Client[] = bookings.map((b, i) => ({
 }))
 
 export const payments: Payment[] = [
-  { id: 'PY-901', invoice: 'INV-2026-118', clientName: 'Priya Sharma', description: 'Advance — Swarna Signature', date: '2026-10-02', amount: 42500, method: 'UPI', status: 'Paid' },
+  { id: 'PY-901', invoice: 'INV-2026-118', clientName: 'Priya Sharma', description: 'Advance — Beautybride Signature', date: '2026-10-02', amount: 42500, method: 'UPI', status: 'Paid' },
   { id: 'PY-902', invoice: 'INV-2026-119', clientName: 'Aishwarya Menon', description: 'Advance — Reception', date: '2026-10-11', amount: 12000, method: 'Card', status: 'Paid' },
   { id: 'PY-903', invoice: 'INV-2026-120', clientName: 'Nandini Gowda', description: 'Advance — Muhurtham', date: '2026-10-15', amount: 22500, method: 'Bank Transfer', status: 'Paid' },
   { id: 'PY-904', invoice: 'INV-2026-121', clientName: 'Kavya Reddy', description: 'Final — Grand Celebration', date: '2026-11-22', amount: 80000, method: 'Bank Transfer', status: 'Paid' },
   { id: 'PY-905', invoice: 'INV-2026-122', clientName: 'Meghana Joshi', description: 'Advance — Muhurtham', date: '2026-11-28', amount: 22500, method: '—', status: 'Overdue' },
   { id: 'PY-906', invoice: 'INV-2026-123', clientName: 'Nandini Gowda', description: 'Final — Muhurtham', date: '2026-12-08', amount: 22500, method: '—', status: 'Pending' },
-  { id: 'PY-907', invoice: 'INV-2026-124', clientName: 'Priya Sharma', description: 'Final — Swarna Signature', date: '2027-01-18', amount: 42500, method: '—', status: 'Pending' },
+  { id: 'PY-907', invoice: 'INV-2026-124', clientName: 'Priya Sharma', description: 'Final — Beautybride Signature', date: '2027-01-18', amount: 42500, method: '—', status: 'Pending' },
 ]
 
 export const notifications: Notification[] = [
-  { id: 'n1', title: 'New enquiry received', body: 'Ritika Nair requested the Swarna Signature for March 10.', time: '12 min ago', unread: true },
+  { id: 'n1', title: 'New enquiry received', body: 'Ritika Nair requested the Beautybride Signature for March 10.', time: '12 min ago', unread: true },
   { id: 'n2', title: 'Payment overdue', body: 'Meghana Joshi’s advance payment is 6 days overdue.', time: '2 hrs ago', unread: true },
   { id: 'n3', title: 'Trial confirmed', body: 'Priya Sharma confirmed her trial for Dec 6, 11:00 AM.', time: 'Yesterday', unread: false },
   { id: 'n4', title: 'New review', body: 'Kavya Reddy left a 5-star review.', time: '2 days ago', unread: false },
@@ -474,7 +475,7 @@ export const artistAppointments: ArtistAppointment[] = [
     time: '11:00',
     type: 'Trial',
     services: ['Airbrush Bridal Makeup', 'Heritage Braid'],
-    venue: 'Swarna Atelier Studio',
+    venue: 'Beautybride Studio',
     status: 'Scheduled',
     preferences: {
       skinType: 'Dry',

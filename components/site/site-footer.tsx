@@ -21,7 +21,7 @@ const columns = [
     ],
   },
   {
-    title: 'Atelier',
+    title: 'bridal',
     links: [
       { href: '/about', label: 'Our Story' },
       { href: '/artists', label: 'Artists' },
@@ -59,7 +59,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-6 lg:col-span-4">
           <Logo tone="light" />
           <p className="max-w-sm leading-relaxed text-primary-foreground/70">
-            A couture bridal beauty atelier in Bengaluru. Makeup, hair and heritage draping for the
+            A couture bridal beauty bridal in Bengaluru. Makeup, hair and heritage draping for the
             moments you will remember for a lifetime.
           </p>
           <form onSubmit={onSubscribe} className="flex flex-col gap-3" noValidate>
@@ -122,7 +122,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-primary-foreground/10">
         <div className="container-lux flex flex-col items-center justify-between gap-3 py-6 text-xs text-primary-foreground/55 sm:flex-row">
-        <p>{`© ${new Date().getFullYear()} Swarna Atelier. All rights reserved.`}</p>
+        <p>{`© ${new Date().getFullYear()} Beautybride. All rights reserved.`}</p>
           <nav aria-label="Legal" className="flex gap-5">
             <Link href="/privacy" className="hover:text-gold">Privacy</Link>
             <Link href="/terms" className="hover:text-gold">Terms</Link>

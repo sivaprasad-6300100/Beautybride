@@ -4,7 +4,7 @@ import { BRAND } from '@/lib/mock-data'
 
 export const metadata: Metadata = {
   title: 'Cancellation Policy',
-  description: 'Rescheduling and refund rules for Swarna Atelier bookings.',
+  description: 'Rescheduling and refund rules for Beautybride bookings.',
 }
 
 export default function CancellationPage() {

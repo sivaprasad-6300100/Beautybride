@@ -57,7 +57,7 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
         title={COPY[key].title}
         description={COPY[key].description}
         image={meta.image}
-        imageAlt={`${meta.title} by Swarna Atelier`}
+        imageAlt={`${meta.title} by Beautybride`}
       />
 
       <section className="container-lux pb-24" aria-label={`${meta.title} menu`}>

@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: 'Visit, call or message Swarna Atelier on Lavelle Road, Bengaluru to plan your bridal look.',
+  description: 'Visit, call or message Beautybride on Lavelle Road, Bengaluru to plan your bridal look.',
 }
 
 const details = [
@@ -81,7 +81,7 @@ export default function ContactPage() {
           </a>
         </div>
         <iframe
-          title="Swarna Atelier location map"
+          title="Beautybride location map"
           src={`https://www.google.com/maps?q=${encodeURIComponent(BRAND.address)}&output=embed`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

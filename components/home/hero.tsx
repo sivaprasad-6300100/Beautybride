@@ -195,7 +195,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       onPointerMove={onSectionMove}
-      aria-label="Swarna Atelier, couture bridal beauty"
+      aria-label="Beautybride, couture bridal beauty"
       className={cn(
         display.variable,
         body.variable,

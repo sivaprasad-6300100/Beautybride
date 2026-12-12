@@ -6,7 +6,7 @@ import { BRAND } from '@/lib/mock-data'
 
 export function WhatsAppButton() {
   const reduce = useReducedMotion()
-  const href = `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent('Hello Swarna Atelier, I would like to enquire about bridal services.')}`
+  const href = `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent('Hello Beautybride, I would like to enquire about bridal services.')}`
   return (
     <motion.a
       href={href}

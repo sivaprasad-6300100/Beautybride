@@ -4,7 +4,7 @@ import { BookingWizard } from '@/components/booking/booking-wizard'
 
 export const metadata: Metadata = {
   title: 'Book an Appointment',
-  description: 'Reserve your bridal makeup, hairstyling and saree draping with Swarna Atelier in five simple steps.',
+  description: 'Reserve your bridal makeup, hairstyling and saree draping with Beautybride in five simple steps.',
 }
 
 export default function BookPage() {

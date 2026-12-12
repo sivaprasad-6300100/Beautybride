@@ -17,7 +17,7 @@ export function ServiceCards() {
     <section className="container-lux py-20 md:py-28" aria-labelledby="services-title">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <SectionHeading
-          eyebrow="The Atelier Services"
+          eyebrow="The bridal Services"
           title={<span id="services-title">Three crafts, <em className="text-gold">one</em> vision of you.</span>}
           description="Each artist specialises in a single craft, so every element of your bridal look is handled by a master."
         />
@@ -36,7 +36,7 @@ export function ServiceCards() {
                   <div className="relative aspect-[4/5] overflow-hidden">
                     <Image
                       src={meta.image}
-                      alt={`${meta.title} at Swarna Atelier`}
+                      alt={`${meta.title} at Beautybride`}
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
                       className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"

@@ -4,7 +4,7 @@ import { BRAND } from '@/lib/mock-data'
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms for booking and using the services of Swarna Atelier.',
+  description: 'Terms for booking and using the services of Beautybride.',
 }
 
 export default function TermsPage() {

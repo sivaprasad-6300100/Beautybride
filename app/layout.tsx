@@ -15,11 +15,11 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   title: {
-    default: 'Swarna Atelier | Luxury Bridal Makeup, Hair & Saree Draping',
-    template: '%s | Swarna Atelier',
+    default: 'Beautybride | Luxury Bridal Makeup, Hair & Saree Draping',
+    template: '%s | BeautyBride',
   },
   description:
-    'Swarna Atelier is a luxury bridal beauty studio offering couture makeup, bridal hairstyling and heritage saree draping for brides and their families.',
+    'Beautybride is a luxury bridal beauty studio offering couture makeup, bridal hairstyling and heritage saree draping for brides and their families.',
   keywords: [
     'bridal makeup',
     'bridal hairstyle',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     'luxury beauty studio',
   ],
   openGraph: {
-    title: 'Swarna Atelier | Luxury Bridal Beauty Studio',
+    title: 'Beautybride | Luxury Bridal Beauty Studio',
     description: 'Couture bridal makeup, hairstyling and saree draping.',
     images: ['/images/hero-bride.png'],
     type: 'website',

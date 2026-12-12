@@ -4,7 +4,7 @@ import { BRAND } from '@/lib/mock-data'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How Swarna Atelier collects, uses and protects your personal information.',
+  description: 'How Beautybride collects, uses and protects your personal information.',
 }
 
 export default function PrivacyPage() {

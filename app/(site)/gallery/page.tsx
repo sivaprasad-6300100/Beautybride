@@ -5,7 +5,7 @@ import { gallery } from '@/lib/mock-data'
 
 export const metadata: Metadata = {
   title: 'Portfolio',
-  description: 'A portfolio of bridal makeup, hairstyling and saree draping by Swarna Atelier.',
+  description: 'A portfolio of bridal makeup, hairstyling and saree draping by Beautybride.',
 }
 
 export default function GalleryPage() {

@@ -12,7 +12,7 @@ export function AnnouncementBar() {
     <div className="relative bg-primary text-primary-foreground">
       <div className="container-lux flex items-center justify-center py-2.5 pr-10 text-center text-sm">
         <p>
-          Wedding season offer: 12% off The Swarna Signature with code{' '}
+          Wedding season offer: 12% off The Beautybride Signature with code{' '}
           <span className="font-mono font-medium text-gold">EARLYBRIDE</span>.{' '}
           <Link href="/book?offer=EARLYBRIDE" className="underline underline-offset-4 hover:text-gold">
             Book now

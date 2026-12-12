@@ -63,7 +63,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   const sidebar = (
     <div className="flex h-full flex-col gap-10 bg-primary p-6 text-primary-foreground">
-      <Link href="/" aria-label="Swarna Atelier home" className="[&_*]:text-primary-foreground">
+      <Link href="/" aria-label="Beautybride home" className="[&_*]:text-primary-foreground">
         <Logo />
       </Link>
       <div className="flex flex-col gap-3">

@@ -6,7 +6,7 @@ export function Logo({ className, tone = 'dark' }: { className?: string; tone?: 
     <Link
       href="/"
       className={cn('group inline-flex flex-col leading-none', className)}
-      aria-label="Swarna Atelier home"
+      aria-label="Beautybride home"
     >
       <span
         className={cn(
@@ -14,7 +14,7 @@ export function Logo({ className, tone = 'dark' }: { className?: string; tone?: 
           tone === 'dark' ? 'text-primary' : 'text-primary-foreground',
         )}
       >
-        Swarna <span className="italic text-gold">Atelier</span>
+        Beauty <span className="italic text-gold">Bridal</span>
       </span>
       <span
         className={cn(

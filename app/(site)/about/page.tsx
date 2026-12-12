@@ -7,7 +7,7 @@ import { SectionHeading } from '@/components/site/section-heading'
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'The story, philosophy and studio behind Swarna Atelier, Bengaluru’s couture bridal beauty house.',
+  description: 'The story, philosophy and studio behind Beautybride, Bengaluru’s couture bridal beauty house.',
 }
 
 const values = [
@@ -29,10 +29,10 @@ export default async function AboutPage() {
     <>
       <PageHero
         eyebrow="Our Story"
-        title={<>An atelier built on <em className="text-gold">quiet</em> confidence.</>}
-        description="Founded in 2014 by bridal artist Meera Raghavan, Swarna Atelier began as a two-chair studio on Lavelle Road. Today we are a team of senior artists who still believe the best bridal look is the one that feels most like you."
+        title={<>An bride built on <em className="text-gold">quiet</em> confidence.</>}
+        description="Founded in 2014 by bridal artist Meera Raghavan, Beautybride began as a two-chair studio on Lavelle Road. Today we are a team of senior artists who still believe the best bridal look is the one that feels most like you."
         image="/images/studio.png"
-        imageAlt="Interior of the Swarna Atelier studio with mirrors and warm lighting"
+        imageAlt="Interior of the Beautybride studio with mirrors and warm lighting"
       />
 
       <section className="bg-secondary/60 py-20">

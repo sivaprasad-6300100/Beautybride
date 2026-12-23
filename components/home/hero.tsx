@@ -371,7 +371,7 @@ export function Hero() {
           >
             {SERVICES.map(({ icon: Icon, title, note }) => (
               <li key={title} className="flex flex-col gap-1.5 px-3 first:pl-0 last:pr-0 sm:px-5">
-                <Icon className="size-[1.15rem] text-gold" strokeWidth={1.5} aria-hidden />
+                <Icon className="size-[1.15rem] text-gold" aria-hidden />
                 <span className="text-[0.8rem] font-medium leading-tight tracking-wide sm:text-sm">{title}</span>
                 <span className="hidden text-xs font-light leading-snug text-primary-foreground/65 sm:block">
                   {note}

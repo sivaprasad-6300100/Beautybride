@@ -21,7 +21,7 @@ const columns = [
     ],
   },
   {
-    title: 'bridal',
+    title: 'Studio',
     links: [
       { href: '/about', label: 'Our Story' },
       { href: '/artists', label: 'Artists' },
@@ -56,10 +56,10 @@ export function SiteFooter() {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="container-lux grid gap-14 py-20 lg:grid-cols-12">
-        <div className="flex flex-col gap-6 lg:col-span-4">
-          <Logo tone="light" />
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-4">
+          <Logo tone="light" className="self-start" />
           <p className="max-w-sm leading-relaxed text-primary-foreground/70">
-            A couture bridal beauty bridal in Bengaluru. Makeup, hair and heritage draping for the
+            A couture bridal beauty studio in Bengaluru. Makeup, hair and heritage draping for the
             moments you will remember for a lifetime.
           </p>
           <form onSubmit={onSubscribe} className="flex flex-col gap-3" noValidate>

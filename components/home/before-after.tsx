@@ -1,13 +1,30 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { animate, useInView } from 'motion/react'
 import { MoveHorizontal } from 'lucide-react'
 import { Reveal } from '@/components/motion/reveal'
 import { SectionHeading } from '@/components/site/section-heading'
 
 export function BeforeAfter() {
   const [pos, setPos] = useState(50)
+  const boxRef = useRef<HTMLDivElement>(null)
+  const sweepRef = useRef<{ stop: () => void } | null>(null)
+  const inView = useInView(boxRef, { once: true, amount: 0.5 })
+
+  // Moves right and left 2 times, then stops in the middle
+  useEffect(() => {
+    if (!inView) return
+    sweepRef.current = animate(50, [50, 95, 5, 95, 5, 50], {
+      duration: 7,
+      ease: 'easeInOut',
+      onUpdate: setPos,
+    })
+    return () => sweepRef.current?.stop()
+  }, [inView])
+
+  const stopSweep = () => sweepRef.current?.stop()
 
   return (
     <section className="container-lux grid items-center gap-14 py-20 md:py-28 lg:grid-cols-12" aria-labelledby="ba-title">
@@ -32,7 +49,7 @@ export function BeforeAfter() {
       </div>
 
       <Reveal className="lg:col-span-7" delay={0.15}>
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-lift select-none">
+        <div ref={boxRef} className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-lift select-none">
           <Image src="/images/after.png" alt="After: complete bridal makeup with gold jewellery" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
           <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
             <Image src="/images/before.png" alt="Before: natural bare skin without makeup" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
@@ -53,6 +70,8 @@ export function BeforeAfter() {
             min={0}
             max={100}
             value={pos}
+            onPointerDown={stopSweep}
+            onKeyDown={stopSweep}
             onChange={(e) => setPos(Number(e.target.value))}
             className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
           />

@@ -63,9 +63,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   const sidebar = (
     <div className="flex h-full flex-col gap-10 bg-primary p-6 text-primary-foreground">
-      <Link href="/" aria-label="Beautybride home" className="[&_*]:text-primary-foreground">
-        <Logo />
-      </Link>
+      <Logo tone="light" className="self-start px-2" />
       <div className="flex flex-col gap-3">
         <p className="eyebrow px-4 text-gold">Workspace</p>
         {nav}

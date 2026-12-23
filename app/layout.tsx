@@ -12,14 +12,21 @@ const playfair = Playfair_Display({
   style: ['normal', 'italic'],
 })
 
+// Falls back to the current hero photo until public/og-image.(png|jpg) is added.
+const socialImage = process.env.NEXT_PUBLIC_OG_IMAGE
+  ? { url: process.env.NEXT_PUBLIC_OG_IMAGE, width: 1200, height: 630, alt: 'Beautybride luxury bridal beauty studio' }
+  : { url: '/images/hero-bride.png', width: 768, height: 1376, alt: 'Bride styled by Beautybride' }
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   title: {
     default: 'Beautybride | Luxury Bridal Makeup, Hair & Saree Draping',
-    template: '%s | BeautyBride',
+    template: '%s | Beautybride',
   },
   description:
     'Beautybride is a luxury bridal beauty studio offering couture makeup, bridal hairstyling and heritage saree draping for brides and their families.',
+  applicationName: 'Beautybride',
+  appleWebApp: { title: 'Beautybride' },
   keywords: [
     'bridal makeup',
     'bridal hairstyle',
@@ -30,17 +37,23 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Beautybride | Luxury Bridal Beauty Studio',
     description: 'Couture bridal makeup, hairstyling and saree draping.',
-    images: ['/images/hero-bride.png'],
+    siteName: 'Beautybride',
+    locale: 'en_IN',
+    images: [socialImage],
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [socialImage],
   },
   generator: 'v0.app',
   icons: {
     icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon-light-32x32.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: dark)' },
       { url: '/icon.svg', type: 'image/svg+xml' },
     ],
-    apple: '/apple-icon.png',
+    apple: { url: '/apple-icon.png', sizes: '180x180' },
   },
 }
 

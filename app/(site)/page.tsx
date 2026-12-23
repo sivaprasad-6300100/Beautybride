@@ -9,6 +9,7 @@ import { Testimonials } from '@/components/home/testimonials'
 import { Faq } from '@/components/site/faq'
 import { BRAND } from '@/lib/mock-data'
 import { Reels } from '@/components/home/reels'
+import { HairSpinner } from '@/components/home/hair-spinner'
 
 
 const base = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '')
@@ -37,11 +38,12 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Hero />
+      <HairSpinner />
       <ServiceCards />
       <FeaturedPackages />
       <BeforeAfter />
       <Reels />
-      <ArtistsIntro />
+      {/* <ArtistsIntro /> */}
       <Testimonials />
       <SpecialOffers />
       <Faq />

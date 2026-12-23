@@ -7,7 +7,7 @@ import { SectionHeading } from '@/components/site/section-heading'
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'The story, philosophy and studio behind Beautybride, Bengaluru’s couture bridal beauty house.',
+  description: 'The story, philosophy and studio behind Beautybride, Bengaluru’s coutry bridal beauty house.',
 }
 
 const values = [

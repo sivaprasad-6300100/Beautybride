@@ -61,7 +61,7 @@ export function SiteHeader() {
       <div className="container-lux flex h-20 items-center justify-between gap-6">
         <Logo />
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 xl:flex">
           <div className="group relative">
             <button
               type="button"
@@ -108,7 +108,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <Link href="/login" className="text-sm text-foreground/80 transition-colors hover:text-primary">
             Sign in
           </Link>
@@ -119,7 +119,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-full border lg:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full border xl:hidden"
           onClick={() => setOpen(true)}
           aria-label="Open menu"
           aria-expanded={open}
@@ -136,7 +136,7 @@ export function SiteHeader() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-50 flex flex-col bg-primary text-primary-foreground lg:hidden"
+            className="fixed inset-0 z-50 flex flex-col bg-primary text-primary-foreground xl:hidden"
             initial={{ opacity: 0, y: reduce ? 0 : -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reduce ? 0 : -16 }}

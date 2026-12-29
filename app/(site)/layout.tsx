@@ -2,6 +2,7 @@ import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
 import { AnnouncementBar } from '@/components/site/announcement-bar'
+import { SplashScreen } from '@/components/site/splash-screen'
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       >
         Skip to content
       </a>
+      <SplashScreen />
       <AnnouncementBar />
       <SiteHeader />
       <main id="main">{children}</main>

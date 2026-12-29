@@ -200,7 +200,7 @@ export function Hero() {
         display.variable,
         body.variable,
         'font-[family-name:var(--font-hero-body)] antialiased',
-        'relative isolate flex min-h-[calc(100svh-8.8rem)] items-end overflow-hidden bg-[#1f1413] text-primary-foreground md:min-h-[calc(100svh-7.3rem)] md:items-center',
+        'relative isolate flex min-h-[calc(100svh-3.8rem)] items-end overflow-hidden bg-[#1f1413] text-primary-foreground md:min-h-[calc(100svh-2.5rem)] md:items-center',
       )}
     >
       {/* ================= FILM (video untouched) ================= */}
@@ -246,6 +246,9 @@ export function Hero() {
           className="absolute inset-0 bg-[linear-gradient(to_top,#1f1413_0%,rgba(31,20,19,0.92)_36%,rgba(31,20,19,0.35)_66%,transparent_88%)] md:bg-[linear-gradient(90deg,rgba(31,20,19,0.95)_0%,rgba(31,20,19,0.8)_34%,rgba(31,20,19,0.25)_64%,transparent_100%),linear-gradient(to_top,rgba(31,20,19,0.65)_0%,transparent_30%)]"
         />
 
+        {/* Soft shade behind the transparent navbar */}
+        <div aria-hidden className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
+
         {/* Vignette */}
         <div
           aria-hidden
@@ -287,7 +290,7 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: EASE, delay: 1.4 }}
           whileTap={{ scale: 0.92 }}
-          className="absolute top-4 right-4 z-20 grid size-10 place-items-center rounded-full border border-primary-foreground/35 bg-black/30 text-primary-foreground backdrop-blur-sm transition-colors hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:top-6 md:right-6"
+          className="absolute top-24 right-4 z-20 grid size-10 place-items-center rounded-full border border-primary-foreground/35 bg-black/30 text-primary-foreground backdrop-blur-sm transition-colors hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:top-24 md:right-6"
         >
           {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
         </motion.button>
@@ -296,7 +299,7 @@ export function Hero() {
       {/* ================= TEXT ================= */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="container-lux relative z-10 pt-16 pb-20 sm:pb-16 md:py-24"
+        className="container-lux relative z-10 pt-36 pb-20 sm:pb-16 md:pt-36 md:pb-24"
       >
         <motion.div
           variants={stack}

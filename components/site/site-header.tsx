@@ -49,25 +49,36 @@ export function SiteHeader() {
     }
   }, [open])
 
+  // transparent only at the top of the homepage, where the dark video sits behind
+  const home = pathname === '/'
+  const clear = home && !scrolled
+  const tone = (active: boolean) =>
+    clear
+      ? active ? 'text-gold' : 'text-primary-foreground hover:text-gold'
+      : active ? 'text-primary' : 'text-foreground/80 hover:text-primary'
+
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
   return (
     <header
       className={cn(
         'sticky top-0 z-50 transition-all duration-500',
-        scrolled ? 'bg-background/85 shadow-soft backdrop-blur-md' : 'bg-background',
+        home && '-mb-20', // lets the video slide up behind the navbar
+        clear ? 'bg-transparent' : scrolled ? 'bg-background/90 shadow-soft' : 'bg-background',
+        // blur would trap the full-screen mobile menu inside the header
+        !clear && !open && 'backdrop-blur-md',
       )}
     >
       <div className="container-lux flex h-20 items-center justify-between gap-6">
-        <Logo />
+        <Logo tone={clear ? 'light' : 'dark'} />
 
         <nav aria-label="Primary" className="hidden items-center gap-7 xl:flex">
           <div className="group relative">
             <button
               type="button"
               className={cn(
-                'flex items-center gap-1 text-sm transition-colors hover:text-primary',
-                pathname.startsWith('/services') ? 'text-primary' : 'text-foreground/80',
+                'flex items-center gap-1 text-sm transition-colors',
+                tone(pathname.startsWith('/services')),
               )}
               aria-haspopup="true"
             >
@@ -93,8 +104,8 @@ export function SiteHeader() {
               key={l.href}
               href={l.href}
               className={cn(
-                'relative text-sm transition-colors hover:text-primary',
-                isActive(l.href) ? 'text-primary' : 'text-foreground/80',
+                'relative text-sm transition-colors',
+                tone(isActive(l.href)),
               )}
             >
               {l.label}
@@ -109,17 +120,17 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 xl:flex">
-          <Link href="/login" className="text-sm text-foreground/80 transition-colors hover:text-primary">
+          <Link href="/login" className={cn('text-sm transition-colors', tone(false))}>
             Sign in
           </Link>
-          <Link href="/book" className={cn(buttonVariants(), 'h-11 rounded-full px-6')}>
+          <Link href="/book" className={cn(buttonVariants(), 'h-11 rounded-full px-6', clear && 'bg-gold text-gold-foreground hover:bg-gold/90')}>
             Book Appointment
           </Link>
         </div>
 
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-full border xl:hidden"
+          className={cn('inline-flex size-11 items-center justify-center rounded-full border xl:hidden', clear && 'border-primary-foreground/40 text-primary-foreground')}
           onClick={() => setOpen(true)}
           aria-label="Open menu"
           aria-expanded={open}

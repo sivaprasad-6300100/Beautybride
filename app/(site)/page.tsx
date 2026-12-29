@@ -10,6 +10,7 @@ import { Faq } from '@/components/site/faq'
 import { BRAND } from '@/lib/mock-data'
 import { Reels } from '@/components/home/reels'
 import { HairSpinner } from '@/components/home/hair-spinner'
+import { BridalJourney } from '@/components/home/bridal-journey'
 
 
 const base = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '')
@@ -41,11 +42,12 @@ export default function HomePage() {
       <HairSpinner />
       <ServiceCards />
       <FeaturedPackages />
+      <BridalJourney />
       <BeforeAfter />
       <Reels />
       {/* <ArtistsIntro /> */}
       <Testimonials />
-      <SpecialOffers />
+      {/* <SpecialOffers /> */}
       <Faq />
       <InstagramGrid />
     </>

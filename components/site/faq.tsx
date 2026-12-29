@@ -1,4 +1,4 @@
-import { SectionHeading } from '@/components/site/section-heading'
+import Link from 'next/link'
 
 const FAQS = [
   {
@@ -20,29 +20,53 @@ const FAQS = [
   {
     q: 'What is your cancellation policy?',
     a: 'Please contact us as early as possible. Rescheduling is free with advance notice, and refunds follow our cancellation policy.',
+    link: { href: '/cancellation', label: 'Read the cancellation policy' },
   },
 ]
 
 export function Faq() {
   return (
     <section className="container-lux py-20 md:py-28" aria-labelledby="faq-title">
-      <SectionHeading
-        eyebrow="FAQ"
-        title={<span id="faq-title">Questions brides often ask</span>}
-        description="Quick answers about booking, payments and trials."
-      />
-      <div className="mt-10 max-w-3xl divide-y rounded-3xl bg-card px-6 shadow-soft md:px-10">
-        {FAQS.map((f) => (
-          <details key={f.q} className="group py-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-primary">
-              {f.q}
-              <span className="text-gold transition-transform group-open:rotate-45" aria-hidden>
-                +
-              </span>
-            </summary>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{f.a}</p>
-          </details>
-        ))}
+      <div className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        <div className="flex flex-col items-start gap-5 lg:sticky lg:top-28 lg:self-start">
+          <h2 id="faq-title" className="font-serif text-4xl leading-tight text-balance text-primary md:text-5xl">
+            Questions brides often ask
+          </h2>
+          <p className="max-w-sm leading-relaxed text-muted-foreground">
+            Booking, payments and trials. If your question isn’t here, ask us directly.
+          </p>
+          <Link
+            href="/contact"
+            className="rounded-full bg-primary px-7 py-3 text-sm font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Ask a question
+          </Link>
+        </div>
+
+        <div className="border-t border-primary/15">
+          {FAQS.map((f, i) => (
+            // The shared name keeps only one answer open at a time
+            <details key={f.q} name="faq" open={i === 0} className="group border-b border-primary/15">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-serif text-xl text-primary focus-visible:outline-2 focus-visible:outline-primary md:text-2xl [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span
+                  className="grid size-9 shrink-0 place-items-center rounded-full border border-[#7d602f]/50 font-sans text-xl text-[#7d602f] transition group-open:rotate-45 group-open:border-primary group-open:bg-primary group-open:text-primary-foreground"
+                  aria-hidden
+                >
+                  +
+                </span>
+              </summary>
+              <div className="max-w-xl pr-12 pb-6 leading-relaxed text-muted-foreground">
+                <p>{f.a}</p>
+                {f.link && (
+                  <Link href={f.link.href} className="mt-3 inline-block font-medium text-primary underline underline-offset-4">
+                    {f.link.label}
+                  </Link>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   )

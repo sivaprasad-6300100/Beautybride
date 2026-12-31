@@ -43,9 +43,13 @@ export function SiteHeader() {
   }, [pathname])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
     }
   }, [open])
 
@@ -58,6 +62,9 @@ export function SiteHeader() {
       : active ? 'text-primary' : 'text-foreground/80 hover:text-primary'
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+
+  // also closes the menu when the tapped link is the page you're already on
+  const close = () => setOpen(false)
 
   return (
     <header
@@ -103,10 +110,7 @@ export function SiteHeader() {
             <Link
               key={l.href}
               href={l.href}
-              className={cn(
-                'relative text-sm transition-colors',
-                tone(isActive(l.href)),
-              )}
+              className={cn('relative text-sm transition-colors', tone(isActive(l.href)))}
             >
               {l.label}
               {isActive(l.href) && (
@@ -147,48 +151,70 @@ export function SiteHeader() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-50 flex flex-col bg-primary text-primary-foreground xl:hidden"
+            className="fixed inset-x-0 top-0 z-50 flex h-dvh flex-col bg-primary text-primary-foreground xl:hidden"
             initial={{ opacity: 0, y: reduce ? 0 : -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reduce ? 0 : -16 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="container-lux flex h-20 items-center justify-between">
+            <div className="container-lux flex h-20 shrink-0 items-center justify-between">
               <Logo tone="light" />
               <button
                 type="button"
                 className="inline-flex size-11 items-center justify-center rounded-full border border-primary-foreground/30"
-                onClick={() => setOpen(false)}
+                onClick={close}
                 aria-label="Close menu"
               >
                 <X className="size-5" aria-hidden />
               </button>
             </div>
-            <nav aria-label="Mobile" className="container-lux flex flex-1 flex-col gap-1 overflow-y-auto py-6">
-              {[...serviceLinks, ...links].map((l, i) => (
-                <motion.div
-                  key={l.href}
-                  initial={{ opacity: 0, x: reduce ? 0 : -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: reduce ? 0 : 0.05 * i + 0.1 }}
-                >
-                  <Link
-                    href={l.href}
-                    className="block border-b border-primary-foreground/10 py-3.5 font-serif text-2xl"
-                  >
-                    {l.label}
-                  </Link>
-                </motion.div>
-              ))}
-              <div className="mt-8 flex flex-col gap-3">
-                <Link href="/book" className="flex h-12 items-center justify-center rounded-full bg-gold font-medium text-gold-foreground">
-                  Book Appointment
-                </Link>
-                <Link href="/login" className="flex h-12 items-center justify-center rounded-full border border-primary-foreground/30">
-                  Sign in / Register
-                </Link>
-              </div>
+
+            <nav aria-label="Mobile" className="container-lux min-h-0 flex-1 overflow-y-auto pb-6">
+              <p id="mobile-services" className="pb-3 text-sm text-primary-foreground/60">
+                Services
+              </p>
+              <ul aria-labelledby="mobile-services" className="grid grid-cols-3 gap-2">
+                {serviceLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      onClick={close}
+                      aria-current={isActive(l.href) ? 'page' : undefined}
+                      className={cn(
+                        'flex h-full min-h-16 items-center justify-center rounded-2xl border px-2 text-center font-serif text-base leading-tight',
+                        isActive(l.href) ? 'border-gold text-gold' : 'border-primary-foreground/20',
+                      )}
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <ul className="mt-6 grid grid-cols-2 gap-x-6">
+                {links.map((l) => (
+                  <li key={l.href} className="border-b border-primary-foreground/10">
+                    <Link
+                      href={l.href}
+                      onClick={close}
+                      aria-current={isActive(l.href) ? 'page' : undefined}
+                      className={cn('block py-3.5 font-serif text-lg', isActive(l.href) && 'text-gold')}
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </nav>
+
+            <div className="container-lux flex shrink-0 flex-col gap-3 border-t border-primary-foreground/10 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+              <Link href="/book" onClick={close} className="flex h-12 items-center justify-center rounded-full bg-gold font-medium text-gold-foreground">
+                Book Appointment
+              </Link>
+              <Link href="/login" onClick={close} className="flex h-11 items-center justify-center text-sm">
+                Sign in / Register
+              </Link>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

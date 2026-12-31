@@ -320,7 +320,7 @@ export function Hero() {
                 show: { scaleX: 1, transition: { duration: 1, ease: EASE } },
               }}
             />
-            Couture Bridal Beauty · Bengaluru
+            Couture Bridal Beauty · Hyderabad and Benguluru
           </motion.p>
 
           {/* Headline */}

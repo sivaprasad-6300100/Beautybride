@@ -34,13 +34,20 @@ export function PackageCard({ pkg }: { pkg: BridalPackage }) {
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-6 p-7">
-        <div className="flex flex-col gap-1">
-          <p className={cn('eyebrow', pkg.featured ? 'text-gold' : 'text-gold')}>{pkg.tagline}</p>
-          <h3 className={cn('text-3xl', pkg.featured ? 'text-primary-foreground' : 'text-primary')}>{pkg.name}</h3>
+      {/* phones and tablets: an invitation-style panel that overlaps the photo */}
+      <div
+        className={cn(
+          'flex flex-1 flex-col gap-6 p-7',
+          'max-lg:relative max-lg:mx-3 max-lg:-mt-10 max-lg:mb-3 max-lg:gap-5 max-lg:rounded-2xl max-lg:border max-lg:border-gold/50 max-lg:p-5',
+          pkg.featured ? 'max-lg:bg-primary' : 'max-lg:bg-card',
+        )}
+      >
+        <div className="flex flex-col gap-1 max-lg:items-center max-lg:text-center">
+          <p className={'eyebrow text-gold max-lg:text-[0.65rem] max-lg:tracking-[0.18em]'}>{pkg.tagline}</p>
+          <h3 className={cn('text-3xl max-lg:text-2xl', pkg.featured ? 'text-primary-foreground' : 'text-primary')}>{pkg.name}</h3>
         </div>
-        <p className="flex items-baseline gap-2">
-          <span className="font-serif text-4xl">{formatCurrency(pkg.price)}</span>
+        <p className="flex items-baseline gap-2 max-lg:justify-center max-lg:border-y max-lg:border-gold/30 max-lg:py-3">
+          <span className="font-serif text-4xl max-lg:text-3xl">{formatCurrency(pkg.price)}</span>
           <span className={cn('text-sm', pkg.featured ? 'text-primary-foreground/60' : 'text-muted-foreground')}>onwards</span>
         </p>
         <ul className="flex flex-1 flex-col gap-3">

@@ -14,10 +14,10 @@ import type {
 export const BRAND = {
   name: 'Beautybride',
   tagline: 'Bridal Beauty & Styling',
-  phone: '+91 98450 12345',
-  whatsapp: '919845012345',
+  phone: '+919989859088',
+  whatsapp: '919989859088',
   email: 'hello@beautybride.com',
-  address: '14 Lavelle Road, Ashok Nagar, Bengaluru 560001',
+  address: '8-3-231/B/356 Yousufguda,Hyderabad 500045 ,India',
   hours: 'Tue – Sun, 9:00 AM – 8:00 PM',
   instagram: '@beautybride',
 }
